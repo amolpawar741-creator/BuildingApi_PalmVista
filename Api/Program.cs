@@ -16,15 +16,27 @@ builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
-    p.SetIsOriginAllowed(_ => true).AllowAnyHeader().AllowAnyMethod().AllowCredentials())); // tighten for production
+    p.WithOrigins(
+        "http://palmvista.flyasp.net",
+        "https://flyasp.net",
+        "http://localhost:4200",
+        "http://localhost",
+        "capacitor://localhost"
+    )
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .AllowCredentials()));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
 {
     o.TokenValidationParameters = new()
     {
-        ValidateIssuer = true, ValidIssuer = cfg["Jwt:Issuer"],
-        ValidateAudience = true, ValidAudience = cfg["Jwt:Audience"],
+        ValidateIssuer = true,
+        ValidIssuer = cfg["Jwt:Issuer"],
+        ValidateAudience = true,
+        ValidAudience = cfg["Jwt:Audience"],
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(cfg["Jwt:Key"]!)),
     };
