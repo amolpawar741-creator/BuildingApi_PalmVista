@@ -12,7 +12,7 @@ public abstract class ApiBase : ControllerBase
     protected bool IsAdmin => User.IsInRole("Admin");
 }
 
-public class AuthController(AuthService svc) : ApiBase
+public class authController(AuthService svc) : ApiBase
 {
     [HttpPost("register")] public async Task<IActionResult> Register(RegisterDto d) { await svc.RegisterAsync(d); return Ok(new { message = "Registered. You can log in once the admin approves your account." }); }
     [HttpPost("watchman"), Authorize(Roles = "Admin")]
